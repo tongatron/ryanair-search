@@ -1,4 +1,4 @@
-const CACHE_VERSION = "ryanair-search-v20260315-11";
+const CACHE_VERSION = "ryanair-search-app-v20261216-1";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -28,7 +28,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_VERSION)
+          .filter((key) => key.startsWith("ryanair-search-") && key !== CACHE_VERSION)
           .map((key) => caches.delete(key))
       )
     )
