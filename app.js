@@ -7,7 +7,7 @@ const DEFAULT_DESTINATION_SELECTION = "all";
 const RESULTS_PAGE_SIZE = 50;
 // Mostrati nel footer: aggiornali a ogni nuova versione.
 const APP_VERSION = "1.0";
-const APP_UPDATED = "2026-12-16";
+const APP_UPDATED = "2026-12-17";
 // Stessa chiave del sito principale: la scelta manuale vale su tutto tongatron.org.
 const LANGUAGE_STORAGE_KEY = "tongatron.language";
 const COUNTRY_TRACE_URL = "https://api.tongatron.org/cdn-cgi/trace";
