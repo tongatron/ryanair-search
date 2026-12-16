@@ -5,6 +5,9 @@ const DEFAULT_ORIGIN_COUNTRY = "IT";
 const DEFAULT_ORIGIN_AIRPORT = "TRN";
 const DEFAULT_DESTINATION_SELECTION = "all";
 const RESULTS_PAGE_SIZE = 50;
+// Stessa chiave del sito principale: la scelta manuale vale su tutto tongatron.org.
+const LANGUAGE_STORAGE_KEY = "tongatron.language";
+const COUNTRY_TRACE_URL = "https://api.tongatron.org/cdn-cgi/trace";
 const RYANAIR_BOOKING_PATHS = {
   it: "/it/it/trip/flights/select",
   en: "/gb/en/trip/flights/select",
@@ -49,7 +52,7 @@ const I18N = {
     labelSortMode: "Ordina per",
     sortDate: "Data",
     sortPrice: "Prezzo",
-    labelViewMode: "Visualizza Lista/Schede",
+    labelViewMode: "Vista",
     viewList: "Lista",
     viewCards: "Schede",
     buttonSearch: "Cerca voli",
@@ -108,6 +111,8 @@ const I18N = {
     legTemplate: "{departure} -> {arrival} (€ {price})",
     bookOnRyanair: "acquista su Ryanair",
     bookOnRyanairShort: "acquista",
+    legOut: "Andata",
+    legIn: "Ritorno",
     loadMore: "carica altri ({count} rimanenti)",
     shareResults: "condividi risultati",
     shareResultsCopied: "link copiato",
@@ -140,7 +145,7 @@ const I18N = {
     labelSortMode: "Sort by",
     sortDate: "Date",
     sortPrice: "Price",
-    labelViewMode: "View List/Cards",
+    labelViewMode: "View",
     viewList: "List",
     viewCards: "Cards",
     buttonSearch: "Search flights",
@@ -199,6 +204,8 @@ const I18N = {
     legTemplate: "{departure} -> {arrival} (€ {price})",
     bookOnRyanair: "book on Ryanair",
     bookOnRyanairShort: "book",
+    legOut: "Outbound",
+    legIn: "Return",
     loadMore: "load more ({count} left)",
     shareResults: "share results",
     shareResultsCopied: "link copied",
@@ -280,6 +287,7 @@ let lastRunContext = null;
 let lastSearchSelection = null;
 let isSearchInFlight = false;
 let shareResetTimer = null;
+let languageChosenByUser = false;
 
 const appReady = Boolean(
   form &&
@@ -314,6 +322,16 @@ if (!appReady) {
 async function initializeApp() {
   const initialFilters = readFiltersFromUrl();
   setLanguage(initialFilters.lang, { updateUrl: false, rerender: false });
+
+  if (initialFilters.langSource === "url") {
+    storeLanguagePreference(initialFilters.lang);
+  } else if (initialFilters.langSource === "guess") {
+    void detectCountryLanguage().then((lang) => {
+      if (lang && !languageChosenByUser && lang !== currentLang) {
+        setLanguage(lang);
+      }
+    });
+  }
   applyInitialFilters(initialFilters);
 
   form.addEventListener("submit", onSubmit);
@@ -350,6 +368,8 @@ async function initializeApp() {
   for (const button of langButtons) {
     button.addEventListener("click", () => {
       const nextLang = normalizeLanguage(button.dataset.lang);
+      languageChosenByUser = true;
+      storeLanguagePreference(nextLang);
       if (nextLang === currentLang) {
         return;
       }
@@ -934,72 +954,19 @@ function updateLoadMoreButton() {
 
 function renderListRows(fares) {
   for (const fare of fares) {
-    const bookingUrl = buildRyanairBookingUrl(fare);
     const item = document.createElement("article");
-    item.className = "results-list-item";
-
-    const row = document.createElement("div");
-    row.className = "result-row-card";
-    row.innerHTML = `
-      <div class="result-cell result-cell-departure">
-        <div class="result-section-label">${t("thDeparture")}</div>
-        <div class="flight-cell">
-          <span class="cell-icon icon-departure"><i class="bi bi-send-arrow-up" aria-hidden="true"></i></span>
-          <div>
-            <div class="fw-semibold cell-date-line">${formatDateWithWeekday(fare.outboundDate)}</div>
-            <div class="cell-subline">${t("listDepartureTimeLabel")}: ${formatTime(fare.outboundDate)}</div>
-            <div class="cell-caption">${formatOrigin(fare)}</div>
-            <div class="cell-price-chip">
-              <i class="bi bi-currency-euro" aria-hidden="true"></i>
-              ${formatPrice(fare.outboundPrice)}
-            </div>
-          </div>
-        </div>
+    item.className = "fare-row";
+    item.innerHTML = `
+      <div class="fare-dest">
+        <span class="fare-dest-name">${escapeHtml(getAirportDisplayName(fare.airportCode))}</span>
+        <span class="fare-dest-code">${fare.originCode} → ${fare.airportCode}</span>
       </div>
-      <div class="result-cell result-cell-return">
-        <div class="result-section-label">${t("thReturn")}</div>
-        <div class="flight-cell">
-          <span class="cell-icon icon-return"><i class="bi bi-send-arrow-down" aria-hidden="true"></i></span>
-          <div>
-            <div class="fw-semibold cell-date-line">${formatDateWithWeekday(fare.inboundDate)}</div>
-            <div class="cell-subline">${t("listReturnTimeLabel")}: ${formatTime(fare.inboundDate)}</div>
-            <div class="cell-caption">${formatDestination(fare)}</div>
-            <div class="cell-price-chip">
-              <i class="bi bi-currency-euro" aria-hidden="true"></i>
-              ${formatPrice(fare.inboundPrice)}
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="result-cell result-cell-destination">
-        <div class="result-section-label">${t("thDestination")}</div>
-        <div class="flight-cell">
-          <span class="cell-icon icon-destination"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></span>
-          <div class="fw-semibold">${formatDestination(fare)}</div>
-        </div>
-      </div>
-      <div class="result-cell result-cell-controls">
-        <div class="result-controls-pills">
-          <span class="table-pill table-pill-duration">
-            <i class="bi bi-calendar3" aria-hidden="true"></i>
-            ${t("days", { count: fare.tripDays })}
-          </span>
-          <span class="table-price table-price-total">
-            <span class="price-inline-label">${t("listTotalPriceLabel")}</span>
-            <i class="bi bi-currency-euro" aria-hidden="true"></i>
-            ${formatPrice(fare.totalPrice)}
-          </span>
-        </div>
-        <div class="result-cell-book">
-          <a class="book-link-btn book-link-btn-inline" href="${bookingUrl}" target="_blank" rel="noopener noreferrer">
-            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-            <span>${t("bookOnRyanairShort")}</span>
-          </a>
-        </div>
-      </div>
+      ${renderLeg("out", fare.outboundDate, fare.outboundArrivalDate, fare.outboundPrice)}
+      ${renderLeg("in", fare.inboundDate, fare.inboundArrivalDate, fare.inboundPrice)}
+      ${renderStay(fare)}
+      <span class="fare-total">€ ${formatPrice(fare.totalPrice)}</span>
+      ${renderBookLink(fare)}
     `;
-
-    item.appendChild(row);
     resultsBody.appendChild(item);
   }
 }
@@ -1010,83 +977,65 @@ function renderCards(fares) {
   }
 
   for (const fare of fares) {
-    const bookingUrl = buildRyanairBookingUrl(fare);
     const card = document.createElement("article");
-    card.className = "flight-card col-12 col-xl-6";
+    card.className = "flight-card col-12 col-md-6 col-xl-4";
     card.innerHTML = `
-      <div class="card border-0 h-100">
-        <div class="card-body p-4">
-          <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
-            <div>
-              <span class="flight-route-badge">
-                <i class="bi bi-arrow-left-right" aria-hidden="true"></i>
-                ${formatOrigin(fare)} → ${formatDestination(fare)}
-              </span>
-              <h3 class="flight-card-title mt-3 mb-0">${formatDateTimeWithWeekday(fare.outboundDate)}</h3>
-            </div>
-            <div class="card-total-badge">
-              <div class="card-total-label">${t("cardTotal")}</div>
-              <div class="card-total-value">
-                <i class="bi bi-currency-euro" aria-hidden="true"></i>
-                ${formatPrice(fare.totalPrice)}
-              </div>
-            </div>
+      <div class="fare-card">
+        <div class="fare-card-head">
+          <div class="fare-dest">
+            <span class="fare-dest-name">${escapeHtml(getAirportDisplayName(fare.airportCode))}</span>
+            <span class="fare-dest-code">${fare.originCode} → ${fare.airportCode}</span>
           </div>
-
-          <div class="flight-timeline mb-3">
-            <div class="timeline-leg">
-              <span class="cell-icon icon-departure"><i class="bi bi-send-arrow-up" aria-hidden="true"></i></span>
-              <div>
-                <div class="detail-label">
-                  <i class="bi bi-send-arrow-up" aria-hidden="true"></i>
-                  <span>${t("cardOutbound")}</span>
-                </div>
-                <div class="detail-value">${formatLegDetails(
-                  fare.outboundDate,
-                  fare.outboundArrivalDate,
-                  fare.outboundPrice
-                )}</div>
-              </div>
-            </div>
-
-            <div class="timeline-leg">
-              <span class="cell-icon icon-return"><i class="bi bi-send-arrow-down" aria-hidden="true"></i></span>
-              <div>
-                <div class="detail-label">
-                  <i class="bi bi-send-arrow-down" aria-hidden="true"></i>
-                  <span>${t("cardReturn")}</span>
-                </div>
-                <div class="detail-value">${formatLegDetails(
-                  fare.inboundDate,
-                  fare.inboundArrivalDate,
-                  fare.inboundPrice
-                )}</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="d-flex flex-wrap gap-2">
-            <span class="table-pill">
-              <i class="bi bi-calendar3" aria-hidden="true"></i>
-              ${t("cardStay")} ${t("days", { count: fare.tripDays })}
-            </span>
-            <span class="table-pill">
-              <i class="bi bi-geo-alt" aria-hidden="true"></i>
-              ${formatDestination(fare)}
-            </span>
-          </div>
-
-          <div class="flight-card-actions mt-4">
-            <a class="book-link-btn" href="${bookingUrl}" target="_blank" rel="noopener noreferrer">
-              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-              <span>${t("bookOnRyanair")}</span>
-            </a>
-          </div>
+          <span class="fare-total">€ ${formatPrice(fare.totalPrice)}</span>
+        </div>
+        <div class="fare-card-legs">
+          ${renderLeg("out", fare.outboundDate, fare.outboundArrivalDate, fare.outboundPrice)}
+          ${renderLeg("in", fare.inboundDate, fare.inboundArrivalDate, fare.inboundPrice)}
+        </div>
+        <div class="fare-card-foot">
+          ${renderStay(fare)}
+          ${renderBookLink(fare)}
         </div>
       </div>
     `;
     cardsViewEl.appendChild(card);
   }
+}
+
+function renderLeg(kind, departure, arrival, price) {
+  const nextDay = isSameDay(departure, arrival) ? "" : " +1";
+  return `
+    <div class="fare-leg fare-leg-${kind}">
+      <span class="fare-leg-icon"><i class="bi bi-airplane${kind === "in" ? " fare-leg-icon-return" : ""}" aria-hidden="true"></i></span>
+      <div class="fare-leg-text">
+        <span class="fare-leg-label">${t(kind === "out" ? "legOut" : "legIn")}</span>
+        <span class="fare-leg-date">${formatShortDate(departure)}</span>
+        <span class="fare-leg-meta">${formatTime(departure)}–${formatTime(arrival)}${nextDay} · € ${formatPrice(price)}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderStay(fare) {
+  return `<span class="fare-days"><i class="bi bi-moon-stars" aria-hidden="true"></i>${t("days", { count: fare.tripDays })}</span>`;
+}
+
+function renderBookLink(fare) {
+  return `
+    <a class="fare-book" href="${escapeHtml(buildRyanairBookingUrl(fare))}" target="_blank" rel="noopener noreferrer">
+      <span>${t("bookOnRyanairShort")}</span>
+      <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+    </a>
+  `;
+}
+
+function getAirportDisplayName(code) {
+  const airport = getAirportByCode(code);
+  return airport ? getAirportName(airport) : code;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 }
 
 function applyViewMode() {
@@ -1224,23 +1173,13 @@ function formatDate(isoDate) {
   }).format(parseIsoDate(isoDate));
 }
 
-function formatDateWithWeekday(value) {
-  return new Intl.DateTimeFormat(getDateLocale(), {
-    weekday: "long",
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(value));
-}
 
-function formatDateTimeWithWeekday(value) {
+
+function formatShortDate(value) {
   return new Intl.DateTimeFormat(getDateLocale(), {
-    weekday: "long",
-    day: "2-digit",
+    weekday: "short",
+    day: "numeric",
     month: "short",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
   }).format(new Date(value));
 }
 
@@ -1262,18 +1201,6 @@ function isSameDay(a, b) {
   );
 }
 
-function formatLegDetails(departureDateTime, arrivalDateTime, price) {
-  const departureText = formatDateTimeWithWeekday(departureDateTime);
-  const arrivalText = isSameDay(departureDateTime, arrivalDateTime)
-    ? formatTime(arrivalDateTime)
-    : formatDateTimeWithWeekday(arrivalDateTime);
-
-  return t("legTemplate", {
-    departure: departureText,
-    arrival: arrivalText,
-    price: formatPrice(price),
-  });
-}
 
 function formatAirportLabel(airport) {
   if (!airport) {
@@ -1294,9 +1221,6 @@ function formatDestination(fare) {
   return formatAirportLabel(getAirportByCode(fare.airportCode) ?? { code: fare.airportCode, names: {} });
 }
 
-function formatOrigin(fare) {
-  return formatAirportLabel(getAirportByCode(fare.originCode) ?? { code: fare.originCode, names: {} });
-}
 
 function buildRyanairBookingUrl(fare) {
   const path = RYANAIR_BOOKING_PATHS[currentLang] ?? RYANAIR_BOOKING_PATHS.it;
@@ -1390,6 +1314,9 @@ function setViewMode(mode) {
 
 function readFiltersFromUrl() {
   const params = new URLSearchParams(window.location.search);
+  const requestedLang = params.get(URL_FILTER_KEYS.lang);
+  const storedLang = getStoredLanguage();
+  const langSource = isLanguage(requestedLang) ? "url" : storedLang ? "stored" : "guess";
 
   return {
     originScope: normalizeOriginScope(params.get(URL_FILTER_KEYS.originScope)),
@@ -1401,7 +1328,10 @@ function readFiltersFromUrl() {
     maxTotalPrice: parseIntegerInRange(params.get(URL_FILTER_KEYS.maxTotalPrice), 1, 2000),
     sort: params.get(URL_FILTER_KEYS.sort) === "price" ? "price" : "date",
     view: params.get(URL_FILTER_KEYS.view) === "cards" ? "cards" : "list",
-    lang: normalizeLanguage(params.get(URL_FILTER_KEYS.lang) ?? getBrowserLanguage()),
+    lang: normalizeLanguage(
+      langSource === "url" ? requestedLang : langSource === "stored" ? storedLang : getBrowserLanguage()
+    ),
+    langSource,
   };
 }
 
@@ -1487,7 +1417,8 @@ function updateUrlFromCurrentFilters() {
   params.set(URL_FILTER_KEYS.maxTotalPrice, maxTotalPriceInput?.value ?? "70");
   params.set(URL_FILTER_KEYS.sort, getSortMode());
   params.set(URL_FILTER_KEYS.view, getViewMode());
-  params.set(URL_FILTER_KEYS.lang, currentLang);
+  // La lingua non va nel link: chi lo apre la riceve dal proprio Paese o dalla propria scelta.
+  params.delete(URL_FILTER_KEYS.lang);
 
   const query = params.toString();
   const nextUrl = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
@@ -1754,6 +1685,53 @@ function getNumberLocale() {
 function getBrowserLanguage() {
   const locale = (navigator.language ?? "it").toLowerCase();
   return locale.startsWith("it") ? "it" : "en";
+}
+
+function isLanguage(value) {
+  return value === "it" || value === "en";
+}
+
+function getStoredLanguage() {
+  try {
+    const value = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return isLanguage(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function storeLanguagePreference(lang) {
+  try {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  } catch {
+    // Archiviazione non disponibile (es. finestra privata): vale solo per questa visita.
+  }
+}
+
+// Italiano per chi si collega dall'Italia, inglese per tutti gli altri.
+async function detectCountryLanguage() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 1200);
+  try {
+    const response = await fetch(COUNTRY_TRACE_URL, {
+      signal: controller.signal,
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      cache: "no-store",
+    });
+    if (!response.ok) {
+      return null;
+    }
+    const country = (await response.text()).match(/^loc=([A-Z]{2})$/m)?.[1];
+    if (!country || country === "XX") {
+      return null;
+    }
+    return country === "IT" ? "it" : "en";
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function normalizeLanguage(value) {

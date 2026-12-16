@@ -31,9 +31,9 @@ la pagina trova le combinazioni andata e ritorno tra tutte le destinazioni raggi
 | 💶 **Budget vero** | Il tetto di spesa è sul totale andata + ritorno |
 | 🌙 **Durata flessibile** | Durata target ± tolleranza, da 1 a 30 giorni |
 | 📅 **Fino a 12 mesi** | Analizza i prezzi giorno per giorno |
-| 🔀 **Due viste** | Lista o schede, ordinate per data o per prezzo, 50 risultati alla volta |
+| 🔀 **Due viste** | Lista compatta o schede, ordinate per data o per prezzo, 50 risultati alla volta |
 | 🔗 **Ricerche condivisibili** | Tutti i filtri stanno nell'indirizzo |
-| 🇮🇹 🇬🇧 **Due lingue** | Italiano o inglese, scelto in base al browser |
+| 🇮🇹 🇬🇧 **Due lingue** | Italiano per chi si collega dall'Italia, inglese per tutti gli altri; la scelta manuale viene ricordata |
 | 🖥️ **In una schermata** | La ricerca sta tutta nello schermo, su computer e telefono; i risultati compaiono sotto |
 | 📱 **Installabile** | Si aggiunge alla schermata Home come app |
 
@@ -70,7 +70,7 @@ Esempio: [da Torino ovunque, circa 3 giorni, massimo 60 €](https://tongatron.o
 | `max` | spesa massima A/R in euro | 1–2000 |
 | `sort` | ordinamento | `date`, `price` |
 | `view` | vista | `list`, `cards` |
-| `lang` | lingua | `it`, `en` |
+| `lang` | lingua (facoltativa: se manca decide il Paese del visitatore) | `it`, `en` |
 
 ## 🚀 Avvio in locale
 
