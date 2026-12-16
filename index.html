@@ -24,7 +24,7 @@
     <meta property="og:url" content="https://tongatron.org/ryanair-search/" />
     <meta
       property="og:image"
-      content="https://tongatron.org/ryanair-search/assets/social-preview.png?v=20261216-1"
+      content="https://tongatron.org/ryanair-search/assets/social-preview.png?v=20261217-1"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -37,7 +37,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://tongatron.org/ryanair-search/assets/social-preview.png?v=20261216-1"
+      content="https://tongatron.org/ryanair-search/assets/social-preview.png?v=20261217-1"
     />
     <link rel="canonical" href="https://tongatron.org/ryanair-search/" />
     <link rel="manifest" href="./manifest.webmanifest?v=20260312-02" />
@@ -63,21 +63,25 @@
     />
     <link rel="stylesheet" href="./vendor/bootstrap/bootstrap.min.css" />
     <link rel="stylesheet" href="./vendor/bootstrap-icons/bootstrap-icons.css" />
-    <link rel="stylesheet" href="./styles.css?v=20261216-1" />
+    <link rel="stylesheet" href="./styles.css?v=20261217-1" />
   </head>
   <body>
-    <main class="container page-shell pb-5">
-      <header class="page-header pt-4 pt-lg-5">
+    <main class="container page-shell">
+      <header class="page-header">
         <div class="top-tools">
           <div class="lang-switcher" role="group" aria-label="Selezione lingua">
-            <button type="button" class="lang-btn is-active" data-lang="it" aria-label="Italiano">ITA</button>
-            <button type="button" class="lang-btn" data-lang="en" aria-label="English">ENG</button>
+            <button type="button" class="lang-btn is-active" data-lang="it" aria-label="Italiano">
+              <img class="lang-flag" src="./assets/flag-it.svg" alt="" width="20" height="14" /><span class="lang-code">ITA</span>
+            </button>
+            <button type="button" class="lang-btn" data-lang="en" aria-label="English">
+              <img class="lang-flag" src="./assets/flag-gb.svg" alt="" width="20" height="14" /><span class="lang-code">ENG</span>
+            </button>
           </div>
         </div>
 
         <section class="card border-0 shadow-lg hero-panel overflow-hidden">
-          <div class="card-body p-4 p-lg-5">
-            <div class="row g-4 g-xl-5 align-items-start">
+          <div class="card-body p-3 p-md-4">
+            <div class="row g-3 g-xl-4 align-items-start">
               <div class="col-12 col-xl-4">
                 <p class="hero-eyebrow mb-2" id="hero-eyebrow">Trova voli Ryanair</p>
                 <h1 class="hero-title mb-3" id="hero-title">voli Ryanair</h1>
@@ -101,16 +105,16 @@
                         </div>
                       </div>
 
-                      <label for="origin-scope" class="form-label filter-label ticket-field-label mt-3">
+                      <label for="origin-scope" class="form-label filter-label ticket-field-label">
                         <i class="bi bi-globe-europe-africa" aria-hidden="true"></i>
                         <span id="label-origin-scope">Partenza da</span>
                       </label>
                       <select id="origin-scope" class="form-select form-select-lg ticket-form-control">
                         <option value="it" id="origin-scope-italy">Italia</option>
-                        <option value="all" id="origin-scope-all">Tutti gli aeroporti</option>
+                        <option value="all" id="origin-scope-all">Ovunque</option>
                       </select>
 
-                      <label for="origin-airport" class="form-label filter-label ticket-field-label mt-3">
+                      <label for="origin-airport" class="form-label filter-label ticket-field-label">
                         <i class="bi bi-airplane-engines" aria-hidden="true"></i>
                         <span id="label-origin-airport">Aeroporto di partenza</span>
                       </label>
@@ -137,7 +141,7 @@
                         </div>
                       </div>
 
-                      <label for="airport-filter" class="form-label filter-label ticket-field-label mt-3">
+                      <label for="airport-filter" class="form-label filter-label ticket-field-label">
                         <i class="bi bi-geo-alt" aria-hidden="true"></i>
                         <span id="label-destination">Aeroporto destinazione</span>
                       </label>
@@ -158,7 +162,7 @@
                     <div class="ticket-filter-card">
                       <label for="months" class="form-label filter-label ticket-field-label">
                         <i class="bi bi-calendar3" aria-hidden="true"></i>
-                        <span id="label-months">Mesi da analizzare</span>
+                        <span id="label-months">Mesi</span>
                       </label>
                       <input
                         class="form-control form-control-lg ticket-form-control"
@@ -174,7 +178,7 @@
                     <div class="ticket-filter-card">
                       <label for="target-stay" class="form-label filter-label ticket-field-label">
                         <i class="bi bi-moon-stars" aria-hidden="true"></i>
-                        <span id="label-target-stay">Durata target (giorni)</span>
+                        <span id="label-target-stay">Durata (giorni)</span>
                       </label>
                       <input
                         class="form-control form-control-lg ticket-form-control"
@@ -190,7 +194,7 @@
                     <div class="ticket-filter-card">
                       <label for="stay-tolerance" class="form-label filter-label ticket-field-label">
                         <i class="bi bi-plus-slash-minus" aria-hidden="true"></i>
-                        <span id="label-tolerance">Tolleranza (± giorni)</span>
+                        <span id="label-tolerance">Tolleranza (±gg)</span>
                       </label>
                       <input
                         class="form-control form-control-lg ticket-form-control"
@@ -206,7 +210,7 @@
                     <div class="ticket-filter-card">
                       <label for="max-total-price" class="form-label filter-label ticket-field-label">
                         <i class="bi bi-currency-euro" aria-hidden="true"></i>
-                        <span id="label-max-price">Spesa massima A/R (€)</span>
+                        <span id="label-max-price">Budget A/R (€)</span>
                       </label>
                       <input
                         class="form-control form-control-lg ticket-form-control"
@@ -225,13 +229,6 @@
                         <i class="bi bi-search" aria-hidden="true"></i>
                         <span id="search-btn-text">Cerca voli</span>
                       </button>
-                    </div>
-                  </div>
-
-                  <div class="meta-strip ticket-meta-strip mt-4">
-                    <div class="meta-pill">
-                      <i class="bi bi-airplane-engines" aria-hidden="true"></i>
-                      <span id="meta"></span>
                     </div>
                   </div>
                 </form>
@@ -294,6 +291,13 @@
             </div>
           </div>
 
+          <div class="meta-strip mb-3">
+            <div class="meta-pill">
+              <i class="bi bi-airplane-engines" aria-hidden="true"></i>
+              <span id="meta"></span>
+            </div>
+          </div>
+
           <p id="status" class="status-pill mb-4">Pronto.</p>
 
           <div id="list-view" class="table-wrap results-list-shell">
@@ -329,25 +333,17 @@
       </section>
 
       <footer class="site-footer">
-        <p class="site-footer-note mb-2">
-          <span id="footer-credit-prefix">realizzato grazie al modulo open-source</span>
-          <a
-            class="site-footer-link"
-            href="https://github.com/cohaolain/ryanair-py"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            ryanair-py
-          </a>
-        </p>
-        <a class="site-footer-link" href="https://tongatron.org/" target="_blank" rel="noopener noreferrer">
-          Tongatron 2026
+        <a class="site-footer-link" href="https://tongatron.org/">tongatron.org</a>
+        <span class="site-footer-sep" aria-hidden="true">·</span>
+        <a class="site-footer-link" href="https://github.com/tongatron/ryanair-search" target="_blank" rel="noopener noreferrer">
+          <i class="bi bi-github" aria-hidden="true"></i>
+          <span>GitHub</span>
         </a>
       </footer>
     </main>
 
     <script src="./vendor/bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="./app.js?v=20261216-1" type="module"></script>
+    <script src="./app.js?v=20261217-1" type="module"></script>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function registerServiceWorker() {

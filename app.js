@@ -39,13 +39,13 @@ const I18N = {
     selectPlaceholder: "Seleziona",
     labelOriginScope: "Partenza da",
     originScopeItaly: "Italia",
-    originScopeAll: "Tutti gli aeroporti",
+    originScopeAll: "Ovunque",
     labelOriginAirport: "Aeroporto di partenza",
     labelDestination: "Aeroporto destinazione",
-    labelMonths: "Mesi da analizzare",
-    labelTargetStay: "Durata target (giorni)",
-    labelTolerance: "Tolleranza (± giorni)",
-    labelMaxPrice: "Spesa massima A/R (€)",
+    labelMonths: "Mesi",
+    labelTargetStay: "Durata (giorni)",
+    labelTolerance: "Tolleranza (±gg)",
+    labelMaxPrice: "Budget A/R (€)",
     labelSortMode: "Ordina per",
     sortDate: "Data",
     sortPrice: "Prezzo",
@@ -111,7 +111,6 @@ const I18N = {
     loadMore: "carica altri ({count} rimanenti)",
     shareResults: "condividi risultati",
     shareResultsCopied: "link copiato",
-    footerCreditPrefix: "realizzato grazie al modulo open-source",
     ariaLanguageGroup: "Selezione lingua",
     ariaViewMode: "Visualizzazione risultati",
   },
@@ -131,13 +130,13 @@ const I18N = {
     selectPlaceholder: "Select",
     labelOriginScope: "Departure from",
     originScopeItaly: "Italy",
-    originScopeAll: "All airports",
+    originScopeAll: "Anywhere",
     labelOriginAirport: "Departure airport",
     labelDestination: "Destination airport",
-    labelMonths: "Months to analyze",
-    labelTargetStay: "Target stay (days)",
-    labelTolerance: "Tolerance (± days)",
-    labelMaxPrice: "Max round-trip budget (€)",
+    labelMonths: "Months",
+    labelTargetStay: "Stay (days)",
+    labelTolerance: "Tolerance (±d)",
+    labelMaxPrice: "Return budget (€)",
     labelSortMode: "Sort by",
     sortDate: "Date",
     sortPrice: "Price",
@@ -203,7 +202,6 @@ const I18N = {
     loadMore: "load more ({count} left)",
     shareResults: "share results",
     shareResultsCopied: "link copied",
-    footerCreditPrefix: "built thanks to the open-source module",
     ariaLanguageGroup: "Language selection",
     ariaViewMode: "Results view",
   },
@@ -267,7 +265,6 @@ const searchBtn = document.querySelector("#search-btn");
 const searchBtnTextEl = document.querySelector("#search-btn-text");
 const shareResultsBtn = document.querySelector("#share-results-btn");
 const shareResultsBtnTextEl = document.querySelector("#share-results-btn-text");
-const footerCreditPrefixEl = document.querySelector("#footer-credit-prefix");
 const loadMoreBtn = document.querySelector("#load-more-btn");
 
 const dailyFareCache = new Map();
@@ -458,6 +455,7 @@ async function runSearch({ updateUrl = true } = {}) {
   lastSearchSelection = getCurrentSearchSelection();
   isSearchInFlight = true;
   setResultsPanelVisibility(true);
+  resultsPanelEl.scrollIntoView({ behavior: "smooth", block: "start" });
 
   const dateTo = addDaysIso(addMonthsIso(dateFrom, months), -1);
   const outboundMonths = monthsBetween(dateFrom, dateTo);
@@ -1709,7 +1707,6 @@ function applyStaticTranslations() {
   setText(thTotalPriceEl, t("thTotalPrice"));
   setText(thBookEl, t("thBook"));
   setText(shareResultsBtnTextEl, t("shareResults"));
-  setText(footerCreditPrefixEl, t("footerCreditPrefix"));
 
   if (!lastRunContext && !statusEl.classList.contains("error")) {
     renderPendingMeta();

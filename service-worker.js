@@ -1,4 +1,4 @@
-const CACHE_VERSION = "ryanair-search-app-v20261216-3";
+const CACHE_VERSION = "ryanair-search-app-v20261217-1";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,13 +7,15 @@ const APP_SHELL = [
   "./vendor/bootstrap-icons/bootstrap-icons.css",
   "./vendor/bootstrap-icons/fonts/bootstrap-icons.woff2?e34853135f9e39acf64315236852cd5a",
   "./vendor/bootstrap-icons/fonts/bootstrap-icons.woff?e34853135f9e39acf64315236852cd5a",
-  "./styles.css?v=20261216-1",
-  "./app.js?v=20261216-1",
+  "./styles.css?v=20261217-1",
+  "./app.js?v=20261217-1",
   "./manifest.webmanifest?v=20260312-02",
   "./assets/icon.svg?v=20260312-02",
   "./assets/icon-192.png?v=20260312-02",
   "./assets/icon-512.png?v=20260312-02",
   "./assets/social-preview.png",
+  "./assets/flag-it.svg",
+  "./assets/flag-gb.svg",
 ];
 
 self.addEventListener("install", (event) => {

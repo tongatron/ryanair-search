@@ -1395,3 +1395,278 @@ body {
     width: 100%;
   }
 }
+
+/* Schermata iniziale a tutto schermo: la ricerca sta in una schermata, i risultati sotto. */
+.page-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 0.75rem;
+}
+
+.top-tools {
+  margin-bottom: 0.5rem;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem;
+}
+
+.lang-flag {
+  width: 20px;
+  height: 14px;
+  border-radius: 3px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(7, 53, 144, 0.18);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.ticket-preview {
+  padding: 1.25rem;
+}
+
+.ticket-caption {
+  display: none;
+}
+
+.ticket-search-overview {
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.ticket-stop-card {
+  padding: 0.75rem 1rem;
+}
+
+.ticket-stop-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  font-size: 1rem;
+}
+
+.ticket-stop-code {
+  font-size: 1.35rem;
+}
+
+.ticket-destination-card .ticket-stop-code {
+  font-size: 1.25rem;
+}
+
+.ticket-stop-text {
+  font-size: 0.9rem;
+}
+
+.ticket-stop-card .ticket-field-label {
+  margin: 0.55rem 0 0.35rem;
+}
+
+.ticket-route-badge {
+  min-width: 52px;
+  min-height: 44px;
+}
+
+.ticket-form-control,
+.ticket-preview .form-control,
+.ticket-preview .form-select {
+  min-height: 48px;
+  border-radius: 14px;
+}
+
+.ticket-search-grid {
+  gap: 0.75rem;
+}
+
+.ticket-filter-card {
+  padding: 0.75rem;
+  gap: 0.45rem;
+  border-radius: 18px;
+}
+
+.ticket-filter-card .ticket-field-label {
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.ticket-search-btn {
+  min-height: 52px;
+}
+
+.results-panel {
+  scroll-margin-top: 1rem;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 0;
+}
+
+.site-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.site-footer-sep {
+  color: var(--app-muted);
+}
+
+@media (max-width: 1199.98px) {
+  .ticket-search-overview {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ticket-route-line-search,
+  .hero-description {
+    display: none;
+  }
+
+  .ticket-filter-card {
+    grid-column: span 3;
+  }
+
+  /* Sotto i 1200 px il titolo va sopra il modulo: tolgo l'anteprima del biglietto per stare nello schermo. */
+  .ticket-stop-inner {
+    display: none !important;
+  }
+
+  .ticket-stop-inner + .ticket-field-label {
+    margin-top: 0;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .page-shell {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .page-header {
+    justify-content: flex-start;
+    padding-top: 0.75rem;
+  }
+
+  .lang-code,
+  .ticket-field-label i {
+    display: none;
+  }
+
+  .lang-btn {
+    min-width: 0;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .ticket-field-label {
+    white-space: nowrap;
+  }
+
+  .page-header {
+    position: relative;
+  }
+
+  /* Su telefono le lingue stanno sulla riga del titolo. */
+  .top-tools {
+    position: absolute;
+    top: 1.55rem;
+    right: 1rem;
+    z-index: 2;
+    margin: 0;
+  }
+
+  .hero-eyebrow {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    margin-bottom: 0 !important;
+  }
+
+  .ticket-preview {
+    padding: 0.75rem;
+    border-radius: 20px;
+  }
+
+  .ticket-search-overview {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+  }
+
+  /* Su telefono restano solo i campi: niente riquadri né anteprima del biglietto. */
+  .ticket-stop-inner {
+    display: none !important;
+  }
+
+  .ticket-stop-card,
+  .ticket-filter-card {
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .ticket-stop-fixed {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    column-gap: 0.6rem;
+  }
+
+  .ticket-stop-card .ticket-field-label,
+  .ticket-filter-card .ticket-field-label {
+    margin: 0 0 0.3rem;
+    font-size: 0.85rem;
+  }
+
+  .ticket-form-control,
+  .ticket-preview .form-control,
+  .ticket-preview .form-select {
+    min-height: 44px;
+  }
+
+  .ticket-search-grid {
+    gap: 0.6rem;
+  }
+
+  .ticket-filter-card {
+    grid-column: span 6;
+    gap: 0.3rem;
+  }
+
+  .ticket-search-btn {
+    min-height: 48px;
+  }
+
+  .site-footer {
+    padding: 0.75rem 0;
+  }
+}
+
+.results-panel .meta-pill {
+  border-radius: 18px;
+  font-size: 0.92rem;
+}
