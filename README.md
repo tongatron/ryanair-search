@@ -1,89 +1,112 @@
+<div align="center">
+
+<img src="assets/icon-192.png" width="96" alt="" />
+
 # Ryanair Search
 
-Online: [tongatron.org/ryanair-search](https://tongatron.org/ryanair-search/)
+**Non sai dove andare? Di' quanto vuoi spendere.**
 
-Web app statica per cercare voli Ryanair scegliendo aeroporto di partenza e destinazione, filtrare i risultati per durata del soggiorno e budget totale andata/ritorno, e condividere la ricerca con un link.
+Scegli l'aeroporto di partenza, il budget e quanti giorni vuoi stare via:<br />
+la pagina trova le combinazioni andata e ritorno tra tutte le destinazioni raggiungibili.
 
-## Cosa fa
+[![Apri l'app](https://img.shields.io/badge/✈_Apri_l'app-tongatron.org%2Fryanair--search-ffcc00?style=for-the-badge&labelColor=073590)](https://tongatron.org/ryanair-search/)
 
-- legge gli aeroporti Ryanair attivi e permette di filtrare la partenza tra `Italia` e `Tutti gli aeroporti`;
-- scarica i prezzi giornalieri per ogni tratta;
-- combina andata + ritorno scegliendo il rientro piu conveniente entro `durata target ± tolleranza`;
-- filtra i risultati per `spesa massima A/R`;
-- supporta la selezione lingua `ITA / ENG`;
-- salva i filtri nell'URL, cosi i risultati sono condivisibili;
-- offre due viste risultati: `Lista` e `Schede`;
-- puo essere installata come PWA.
+![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=black)
+![Bootstrap 5](https://img.shields.io/badge/Bootstrap-5-7952b3?logo=bootstrap&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-installabile-5a0fc8)
+![Senza backend](https://img.shields.io/badge/backend-nessuno-073590)
+![Senza build](https://img.shields.io/badge/build-nessuna-success)
 
-## Tecnologie usate
+<img src="docs/screenshot.jpg" width="760" alt="Ricerca da Torino verso tutte le destinazioni, con i risultati ordinati per prezzo" />
 
-- `HTML5` per la struttura della pagina;
-- `CSS3` custom per tema, layout e componenti applicativi;
-- `JavaScript` vanilla (`app.js`) per logica filtri, fetch API, rendering e internazionalizzazione;
-- [`Bootstrap 5.3.8`](https://getbootstrap.com/) per griglia, componenti base e responsive layout;
-- [`Bootstrap Icons 1.13.1`](https://icons.getbootstrap.com/) per le icone UI;
-- [`Open Sans`](https://fonts.google.com/specimen/Open+Sans) come font principale;
-- `manifest.webmanifest` + `service-worker.js` per funzionalita PWA e caching dell'app shell.
+</div>
 
-## Architettura
+## ✨ Cosa sa fare
 
-- non c'e un backend applicativo: la pagina interroga direttamente gli endpoint pubblici Ryanair dal browser;
-- il file principale e [app.js](./app.js), che gestisce filtri, fetch dati, combinazione dei voli e rendering;
-- [index.html](./index.html) contiene la UI Bootstrap;
-- [styles.css](./styles.css) contiene il tema visuale custom;
-- [service-worker.js](./service-worker.js) gestisce il caching dei file statici.
+| | |
+|---|---|
+| 🌍 **Ovunque o una meta precisa** | Tutte le destinazioni insieme, oppure una sola con la migliore offerta per ogni giorno di partenza |
+| 💶 **Budget vero** | Il tetto di spesa è sul totale andata + ritorno |
+| 🌙 **Durata flessibile** | Durata target ± tolleranza, da 1 a 30 giorni |
+| 📅 **Fino a 12 mesi** | Analizza i prezzi giorno per giorno |
+| 🔀 **Due viste** | Lista o schede, ordinate per data o per prezzo, 50 risultati alla volta |
+| 🔗 **Ricerche condivisibili** | Tutti i filtri stanno nell'indirizzo |
+| 🇮🇹 🇬🇧 **Due lingue** | Italiano o inglese, scelto in base al browser |
+| 📱 **Installabile** | Si aggiunge alla schermata Home come app |
 
-## API utilizzate
+## 🔎 Come funziona
 
-L'app usa endpoint pubblici Ryanair non ufficialmente documentati. Sono endpoint comodi per una web app client-side, ma possono cambiare senza preavviso.
-
-### 1. Catalogo aeroporti attivi
-
-Usata per recuperare l'elenco aeroporti Ryanair attivi con `iataCode`, `countryCode` e rotte disponibili.
-
-- Endpoint reale (IT): [https://www.ryanair.com/api/views/locate/3/airports/it/active](https://www.ryanair.com/api/views/locate/3/airports/it/active)
-- Endpoint reale (EN): [https://www.ryanair.com/api/views/locate/3/airports/en/active](https://www.ryanair.com/api/views/locate/3/airports/en/active)
-- Nel codice: [app.js](./app.js#L1)
-
-### 2. Prezzi giornalieri piu economici per tratta
-
-Usata per recuperare i prezzi `cheapestPerDay` mese per mese su una tratta specifica, sia per l'andata sia per il ritorno.
-
-- Base endpoint: `https://www.ryanair.com/api/farfnd/3/oneWayFares/{departure}/{arrival}/cheapestPerDay`
-- Esempio reale: [https://www.ryanair.com/api/farfnd/3/oneWayFares/TRN/STN/cheapestPerDay?outboundMonthOfDate=2026-03-01&market=it-it&currency=EUR](https://www.ryanair.com/api/farfnd/3/oneWayFares/TRN/STN/cheapestPerDay?outboundMonthOfDate=2026-03-01&market=it-it&currency=EUR)
-- Parametri usati dall'app:
-  - `outboundMonthOfDate`
-  - `market=it-it`
-  - `currency=EUR`
-- Nel codice: [app.js](./app.js#L2)
-
-## Funzionamento della ricerca
-
-1. l'app scarica il catalogo aeroporti Ryanair in italiano e inglese;
-2. filtra gli aeroporti di partenza tra `Italia` e `Tutti gli aeroporti`;
-3. costruisce l'elenco delle destinazioni compatibili con l'aeroporto di partenza selezionato;
-4. per ogni aeroporto di destinazione selezionato recupera i prezzi giornalieri mese per mese;
-5. costruisce le possibili coppie `andata + ritorno`;
-6. sceglie il ritorno piu economico nella finestra `durata target ± tolleranza`;
-7. calcola il `totale A/R`;
-8. ordina i risultati per data di partenza;
-9. aggiorna l'URL con i filtri correnti.
-
-## Avvio in locale
-
-Aprire `index.html` direttamente con `file://` non e consigliato, perche service worker e alcune funzionalita PWA richiedono `http://localhost` oppure `https`.
-
-Dalla cartella del repository:
-
-```bash
-python3 -m http.server 8080
+```mermaid
+flowchart LR
+    A[Aeroporti e rotte] --> B[Prezzi giornalieri<br/>andata e ritorno]
+    B --> C[Miglior ritorno entro<br/>durata ± tolleranza]
+    C --> D{Sotto il budget?}
+    D -- sì --> E[Risultato + link<br/>a Ryanair]
+    D -- no --> F[Scartato]
 ```
 
-Poi apri [http://localhost:8080](http://localhost:8080).
+Tutto avviene nel browser: non c'è un server, l'app interroga direttamente gli endpoint pubblici di Ryanair:
 
-## Note operative
+| Cosa | Endpoint |
+|---|---|
+| Aeroporti e rotte | `/api/views/locate/3/airports/{it\|en}/active` |
+| Prezzo più basso per giorno | `/api/farfnd/3/oneWayFares/{da}/{a}/cheapestPerDay` |
 
-- i prezzi cambiano spesso: i risultati dipendono dal momento in cui fai la richiesta;
-- se Ryanair cambia struttura o disponibilita degli endpoint, la ricerca puo smettere di funzionare;
-- dopo modifiche a `index.html`, `app.js`, `styles.css` o `service-worker.js`, puo essere necessario fare un hard refresh (`Cmd/Ctrl + Shift + R`);
-- l'app usa una query string per condividere filtri e vista corrente, inclusa la lingua (`lang=it|en`).
+## 🔗 Parametri dell'indirizzo
+
+Esempio: [da Torino ovunque, circa 3 giorni, massimo 60 €](https://tongatron.org/ryanair-search/?from=TRN&dest=all&months=3&stay=3&tol=1&max=60&sort=price)
+
+| Parametro | Significato | Valori |
+|---|---|---|
+| `scope` | elenco delle partenze | `it`, `all` |
+| `from` | aeroporto di partenza | codice IATA |
+| `dest` | destinazione | codice IATA o `all` |
+| `months` | mesi da analizzare | 1–12 |
+| `stay` | durata in giorni | 1–30 |
+| `tol` | tolleranza in giorni | 0–7 |
+| `max` | spesa massima A/R in euro | 1–2000 |
+| `sort` | ordinamento | `date`, `price` |
+| `view` | vista | `list`, `cards` |
+| `lang` | lingua | `it`, `en` |
+
+## 🚀 Avvio in locale
+
+Niente da installare né da compilare:
+
+```bash
+git clone https://github.com/tongatron/ryanair-search.git
+```
+
+```bash
+cd ryanair-search && python3 -m http.server 8080
+```
+
+Poi apri <http://localhost:8080>. Aprire `index.html` come file non basta: il service worker richiede `localhost` o HTTPS.
+
+## 🗂️ Struttura
+
+```
+index.html            interfaccia
+app.js                filtri, chiamate a Ryanair, combinazione dei voli, traduzioni
+styles.css            tema
+service-worker.js     cache offline dei file dell'app
+manifest.webmanifest  installazione come app
+vendor/               Bootstrap e Bootstrap Icons
+```
+
+Dopo una modifica a `app.js` o `styles.css`, aggiorna il numero `?v=` in `index.html` e `service-worker.js`, insieme a `CACHE_VERSION`: altrimenti chi ha già aperto l'app continua a vedere la versione vecchia.
+
+## ⚠️ Da sapere
+
+- Progetto personale, **non affiliato a Ryanair**.
+- Gli endpoint non sono documentati ufficialmente e possono cambiare senza preavviso.
+- I prezzi sono quelli al momento della ricerca, per un adulto: controlla sempre il totale su Ryanair prima di comprare.
+- Offline si apre l'interfaccia, ma per cercare serve la connessione.
+
+---
+
+<div align="center">
+
+Fatto a Torino da [Tongatron](https://tongatron.org/)
+
+</div>

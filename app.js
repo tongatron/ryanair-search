@@ -4,6 +4,7 @@ const RYANAIR_BOOKING_BASE = "https://www.ryanair.com";
 const DEFAULT_ORIGIN_COUNTRY = "IT";
 const DEFAULT_ORIGIN_AIRPORT = "TRN";
 const DEFAULT_DESTINATION_SELECTION = "all";
+const RESULTS_PAGE_SIZE = 50;
 const RYANAIR_BOOKING_PATHS = {
   it: "/it/it/trip/flights/select",
   en: "/gb/en/trip/flights/select",
@@ -107,6 +108,7 @@ const I18N = {
     legTemplate: "{departure} -> {arrival} (€ {price})",
     bookOnRyanair: "acquista su Ryanair",
     bookOnRyanairShort: "acquista",
+    loadMore: "carica altri ({count} rimanenti)",
     shareResults: "condividi risultati",
     shareResultsCopied: "link copiato",
     footerCreditPrefix: "realizzato grazie al modulo open-source",
@@ -198,6 +200,7 @@ const I18N = {
     legTemplate: "{departure} -> {arrival} (€ {price})",
     bookOnRyanair: "book on Ryanair",
     bookOnRyanairShort: "book",
+    loadMore: "load more ({count} left)",
     shareResults: "share results",
     shareResultsCopied: "link copied",
     footerCreditPrefix: "built thanks to the open-source module",
@@ -265,6 +268,7 @@ const searchBtnTextEl = document.querySelector("#search-btn-text");
 const shareResultsBtn = document.querySelector("#share-results-btn");
 const shareResultsBtnTextEl = document.querySelector("#share-results-btn-text");
 const footerCreditPrefixEl = document.querySelector("#footer-credit-prefix");
+const loadMoreBtn = document.querySelector("#load-more-btn");
 
 const dailyFareCache = new Map();
 const airportLookup = new Map();
@@ -272,6 +276,8 @@ let allAirports = [];
 let originAirports = [];
 let availableAirports = [];
 let currentResults = [];
+let sortedResults = [];
+let renderedCount = 0;
 let currentLang = "it";
 let lastRunContext = null;
 let lastSearchSelection = null;
@@ -294,7 +300,8 @@ const appReady = Boolean(
     statusEl &&
     metaEl &&
     searchBtn &&
-    shareResultsBtn
+    shareResultsBtn &&
+    loadMoreBtn
 );
 
 if (!appReady) {
@@ -315,6 +322,7 @@ async function initializeApp() {
   form.addEventListener("submit", onSubmit);
 
   shareResultsBtn.addEventListener("click", copyResultsLink);
+  loadMoreBtn.addEventListener("click", renderNextPage);
 
   originScopeInput.addEventListener("change", () => {
     refreshAirportControls({
@@ -903,14 +911,27 @@ function pickCheapestByOutboundDate(fares) {
 function renderResults(fares) {
   applyViewMode();
   clearResults();
-  const sortedFares = sortResults(fares);
+  sortedResults = sortResults(fares);
+  renderNextPage();
+}
+
+function renderNextPage() {
+  const page = sortedResults.slice(renderedCount, renderedCount + RESULTS_PAGE_SIZE);
 
   if (getViewMode() === "cards") {
-    renderCards(sortedFares);
-    return;
+    renderCards(page);
+  } else {
+    renderListRows(page);
   }
 
-  renderListRows(sortedFares);
+  renderedCount += page.length;
+  updateLoadMoreButton();
+}
+
+function updateLoadMoreButton() {
+  const remaining = sortedResults.length - renderedCount;
+  loadMoreBtn.classList.toggle("hidden", remaining <= 0);
+  loadMoreBtn.textContent = t("loadMore", { count: remaining });
 }
 
 function renderListRows(fares) {
@@ -1081,6 +1102,9 @@ function applyViewMode() {
 }
 
 function clearResults() {
+  sortedResults = [];
+  renderedCount = 0;
+  loadMoreBtn.classList.add("hidden");
   resultsBody.innerHTML = "";
   if (cardsViewEl) {
     cardsViewEl.innerHTML = "";
@@ -1732,10 +1756,7 @@ function getNumberLocale() {
 
 function getBrowserLanguage() {
   const locale = (navigator.language ?? "it").toLowerCase();
-  if (locale.startsWith("en")) {
-    return "en";
-  }
-  return "it";
+  return locale.startsWith("it") ? "it" : "en";
 }
 
 function normalizeLanguage(value) {

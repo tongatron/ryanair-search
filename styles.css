@@ -419,6 +419,24 @@ body {
   min-height: 58px;
 }
 
+/* I nomi degli aeroporti sono lunghi: testo più compatto per non tagliarli. */
+.ticket-search-overview .form-select {
+  padding-right: 2rem;
+  padding-left: 0.75rem;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 1200px) {
+  .ticket-route-line-search {
+    grid-template-columns: auto;
+  }
+
+  .ticket-route-line-search > span:not(.ticket-route-badge) {
+    display: none;
+  }
+}
+
 .ticket-preview .form-control,
 .ticket-preview .form-select {
   border-color: rgba(255, 255, 255, 0.2);

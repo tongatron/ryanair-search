@@ -1,4 +1,4 @@
-const CACHE_VERSION = "ryanair-search-app-v20261216-1";
+const CACHE_VERSION = "ryanair-search-app-v20261216-2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -7,8 +7,8 @@ const APP_SHELL = [
   "./vendor/bootstrap-icons/bootstrap-icons.css",
   "./vendor/bootstrap-icons/fonts/bootstrap-icons.woff2?e34853135f9e39acf64315236852cd5a",
   "./vendor/bootstrap-icons/fonts/bootstrap-icons.woff?e34853135f9e39acf64315236852cd5a",
-  "./styles.css?v=20260315-11",
-  "./app.js?v=20260315-11",
+  "./styles.css?v=20261216-1",
+  "./app.js?v=20261216-1",
   "./manifest.webmanifest?v=20260312-02",
   "./assets/icon.svg?v=20260312-02",
   "./assets/icon-192.png?v=20260312-02",
