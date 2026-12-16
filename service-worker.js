@@ -1,4 +1,4 @@
-const CACHE_VERSION = "ryanair-search-app-v20261216-2";
+const CACHE_VERSION = "ryanair-search-app-v20261216-3";
 const APP_SHELL = [
   "./",
   "./index.html",
