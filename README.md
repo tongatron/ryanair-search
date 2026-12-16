@@ -17,7 +17,9 @@ la pagina trova le combinazioni andata e ritorno tra tutte le destinazioni raggi
 ![Senza backend](https://img.shields.io/badge/backend-nessuno-073590)
 ![Senza build](https://img.shields.io/badge/build-nessuna-success)
 
-<img src="docs/screenshot.jpg" width="760" alt="Ricerca da Torino verso tutte le destinazioni, con i risultati ordinati per prezzo" />
+<img src="docs/screenshot.jpg" width="780" alt="La schermata di ricerca: partenza da Torino, tutte le destinazioni, 5 giorni, budget 70 €" />
+
+<img src="docs/results.jpg" width="560" alt="I risultati ordinati per prezzo, in vista schede" />&nbsp;<img src="docs/mobile.jpg" width="216" alt="La ricerca su telefono" />
 
 </div>
 
@@ -32,6 +34,7 @@ la pagina trova le combinazioni andata e ritorno tra tutte le destinazioni raggi
 | 🔀 **Due viste** | Lista o schede, ordinate per data o per prezzo, 50 risultati alla volta |
 | 🔗 **Ricerche condivisibili** | Tutti i filtri stanno nell'indirizzo |
 | 🇮🇹 🇬🇧 **Due lingue** | Italiano o inglese, scelto in base al browser |
+| 🖥️ **In una schermata** | La ricerca sta tutta nello schermo, su computer e telefono; i risultati compaiono sotto |
 | 📱 **Installabile** | Si aggiunge alla schermata Home come app |
 
 ## 🔎 Come funziona
