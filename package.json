@@ -1,7 +1,7 @@
 {
   "name": "ryanair-search",
   "version": "1.0.0",
-  "description": "Web app per cercare voli Ryanair andata e ritorno filtrando aeroporto di partenza, destinazione, budget e durata del soggiorno.",
+  "description": "Find cheap Ryanair round-trip flights by budget and trip length, from any departure airport to every reachable destination.",
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

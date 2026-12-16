@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ryanair Search | Trova voli low cost con filtri budget e durata</title>
+    <title>Ryanair Search | Cheap round-trip flights by budget and trip length</title>
     <meta
       name="description"
-      content="Motore di ricerca voli Ryanair: confronta destinazioni con filtri su budget, durata, aeroporto di partenza e periodo, con risultati chiari e pronti alla prenotazione."
+      content="Find Ryanair round-trip flights within your budget: pick a departure airport and trip length and see every reachable destination, sorted by date or price, ready to book."
     />
     <meta name="theme-color" content="#073590" />
     <meta name="application-name" content="Ryanair Search" />
@@ -15,29 +15,31 @@
     <meta name="apple-mobile-web-app-title" content="Ryanair Search" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="it_IT" />
     <meta property="og:site_name" content="Tongatron" />
-    <meta property="og:title" content="Ryanair Search | Trova voli low cost con filtri budget e durata" />
+    <meta property="og:title" content="Ryanair Search | Cheap round-trip flights by budget and trip length" />
     <meta
       property="og:description"
-      content="Motore di ricerca voli Ryanair: confronta destinazioni con filtri su budget, durata, aeroporto di partenza e periodo, con risultati chiari e pronti alla prenotazione."
+      content="Find Ryanair round-trip flights within your budget: pick a departure airport and trip length and see every reachable destination, sorted by date or price, ready to book."
     />
     <meta property="og:url" content="https://tongatron.org/ryanair-search/" />
     <meta
       property="og:image"
-      content="https://tongatron.org/ryanair-search/assets/social-preview.png?v=20261217-3"
+      content="https://tongatron.org/ryanair-search/assets/social-preview.png?v=20261217-4"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ryanair Search: una scheda con il volo Torino–Napoli a 29,98 € andata e ritorno" />
+    <meta property="og:image:alt" content="Ryanair Search: a result card for a Turin–Naples round trip at €29.98" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ryanair Search | Trova voli low cost con filtri budget e durata" />
+    <meta name="twitter:title" content="Ryanair Search | Cheap round-trip flights by budget and trip length" />
     <meta
       name="twitter:description"
-      content="Motore di ricerca voli Ryanair: confronta destinazioni con filtri su budget, durata, aeroporto di partenza e periodo, con risultati chiari e pronti alla prenotazione."
+      content="Find Ryanair round-trip flights within your budget: pick a departure airport and trip length and see every reachable destination, sorted by date or price, ready to book."
     />
     <meta
       name="twitter:image"
-      content="https://tongatron.org/ryanair-search/assets/social-preview.png?v=20261217-3"
+      content="https://tongatron.org/ryanair-search/assets/social-preview.png?v=20261217-4"
     />
     <link rel="canonical" href="https://tongatron.org/ryanair-search/" />
     <link rel="manifest" href="./manifest.webmanifest?v=20260312-02" />
@@ -63,7 +65,7 @@
     />
     <link rel="stylesheet" href="./vendor/bootstrap/bootstrap.min.css" />
     <link rel="stylesheet" href="./vendor/bootstrap-icons/bootstrap-icons.css" />
-    <link rel="stylesheet" href="./styles.css?v=20261217-3" />
+    <link rel="stylesheet" href="./styles.css?v=20261217-4" />
     <script defer src="https://analytics.tongatron.org/script.js" data-website-id="a0a124e3-ac34-4e92-ab61-1f364514f818"></script>
   </head>
   <body>
@@ -334,17 +336,20 @@
       </section>
 
       <footer class="site-footer">
-        <a class="site-footer-link" href="https://tongatron.org/">tongatron.org</a>
-        <span class="site-footer-sep" aria-hidden="true">·</span>
-        <a class="site-footer-link" href="https://github.com/tongatron/ryanair-search" target="_blank" rel="noopener noreferrer">
-          <i class="bi bi-github" aria-hidden="true"></i>
-          <span>GitHub</span>
-        </a>
+        <div class="site-footer-links">
+          <a class="site-footer-link" href="https://tongatron.org/">tongatron.org</a>
+          <span class="site-footer-sep" aria-hidden="true">·</span>
+          <a class="site-footer-link" href="https://github.com/tongatron/ryanair-search" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github" aria-hidden="true"></i>
+            <span>GitHub</span>
+          </a>
+        </div>
+        <span class="site-footer-version" id="footer-version">Ver. 1.0 · aggiornato il 16 dicembre 2026</span>
       </footer>
     </main>
 
     <script src="./vendor/bootstrap/bootstrap.bundle.min.js"></script>
-    <script src="./app.js?v=20261217-3" type="module"></script>
+    <script src="./app.js?v=20261217-4" type="module"></script>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", function registerServiceWorker() {

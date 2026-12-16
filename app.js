@@ -5,6 +5,9 @@ const DEFAULT_ORIGIN_COUNTRY = "IT";
 const DEFAULT_ORIGIN_AIRPORT = "TRN";
 const DEFAULT_DESTINATION_SELECTION = "all";
 const RESULTS_PAGE_SIZE = 50;
+// Mostrati nel footer: aggiornali a ogni nuova versione.
+const APP_VERSION = "1.0";
+const APP_UPDATED = "2026-12-16";
 // Stessa chiave del sito principale: la scelta manuale vale su tutto tongatron.org.
 const LANGUAGE_STORAGE_KEY = "tongatron.language";
 const COUNTRY_TRACE_URL = "https://api.tongatron.org/cdn-cgi/trace";
@@ -117,6 +120,7 @@ const I18N = {
     shareResults: "condividi risultati",
     shareResultsCopied: "link copiato",
     ariaLanguageGroup: "Selezione lingua",
+    footerVersion: "Ver. {version} · aggiornato il {date}",
     ariaViewMode: "Visualizzazione risultati",
   },
   en: {
@@ -210,6 +214,7 @@ const I18N = {
     shareResults: "share results",
     shareResultsCopied: "link copied",
     ariaLanguageGroup: "Language selection",
+    footerVersion: "Ver. {version} · updated {date}",
     ariaViewMode: "Results view",
   },
 };
@@ -273,6 +278,7 @@ const searchBtnTextEl = document.querySelector("#search-btn-text");
 const shareResultsBtn = document.querySelector("#share-results-btn");
 const shareResultsBtnTextEl = document.querySelector("#share-results-btn-text");
 const loadMoreBtn = document.querySelector("#load-more-btn");
+const footerVersionEl = document.querySelector("#footer-version");
 
 const dailyFareCache = new Map();
 const airportLookup = new Map();
@@ -1638,6 +1644,13 @@ function applyStaticTranslations() {
   setText(thTotalPriceEl, t("thTotalPrice"));
   setText(thBookEl, t("thBook"));
   setText(shareResultsBtnTextEl, t("shareResults"));
+  setText(
+    footerVersionEl,
+    t("footerVersion", {
+      version: APP_VERSION,
+      date: new Intl.DateTimeFormat(getDateLocale(), { dateStyle: "long", timeZone: "UTC" }).format(parseIsoDate(APP_UPDATED)),
+    })
+  );
 
   if (!lastRunContext && !statusEl.classList.contains("error")) {
     renderPendingMeta();

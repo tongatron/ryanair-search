@@ -1985,3 +1985,32 @@ body {
     margin-bottom: 0.75rem !important;
   }
 }
+
+/* Footer: collegamenti a sinistra, versione a destra. */
+.site-footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.site-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.site-footer-version {
+  color: var(--app-muted);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+@media (max-width: 400px) {
+  .site-footer {
+    justify-content: center;
+  }
+
+  .site-footer-version {
+    text-align: center;
+  }
+}

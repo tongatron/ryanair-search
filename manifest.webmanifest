@@ -2,8 +2,8 @@
   "id": "/ryanair-search/",
   "name": "Ryanair Search",
   "short_name": "Ryanair",
-  "description": "Trova le migliori offerte Ryanair per la tua vacanza. Scegli l'aeroporto di partenza, imposta budget e durata del soggiorno e scopri tutte le destinazioni raggiungibili.",
-  "lang": "it",
+  "description": "Find Ryanair round-trip flights within your budget: pick a departure airport and trip length and see every reachable destination.",
+  "lang": "en",
   "dir": "ltr",
   "start_url": "./?source=pwa",
   "scope": "./",
@@ -19,7 +19,7 @@
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Anteprima Ryanair Search"
+      "label": "Ryanair Search preview"
     }
   ],
   "icons": [
